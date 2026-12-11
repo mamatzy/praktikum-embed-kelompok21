@@ -46,13 +46,13 @@ Berikut adalah daftar komponen aktual yang digunakan dalam perancangan prototipe
 ### 4.2 Diagram Interkoneksi
 ![diagram blok](assets/diagraminterkoneksi.png)
 
-### 4.2 Skema Power Management (Pemisah Daya Logika & Motor)
+### 4.3 Skema Power Management (Pemisah Daya Logika & Motor)
 Untuk mencegah gangguan *noise* elektromagnetik dan penurunan tegangan sesaat (*voltage sag*) yang dapat menyebabkan ESP32 mengalami *brownout* (restart tiba-tiba) saat motor berbalik arah secara cepat, jalur daya dipisahkan sebagai berikut:
 * **Jalur Daya Motor (11,1V–12,6V):** Output langsung dari baterai 3S melewati saklar utama menuju terminal `12V` dan `GND` pada modul driver L298N. Tegangan ke motor kuning dibatasi melalui perangkat lunak (*PWM Clamping* maksimal `165/255`) agar setara dengan tegangan kerja aman motor (~6V).
 * **Jalur Daya Logika (5V & 3,3V):** Output baterai 3S diturunkan menggunakan modul **Step Down Converter 12V ke 5V** untuk menyuplai pin `VIN` (5V) pada ESP32 DevKit V1. Sensor IMU disuplai dari pin `3V3` ESP32. Seluruh jalur `GND` (Baterai, Step Down, L298N, ESP32, dan IMU) terhubung dalam satu titik referensi (*common ground*).
 
 
-### 4.3 Rangkaian
+### 4.4 Rangkaian
 ![diagraminterkoneksi](assets/rangkaian.jpg)
 Pemilihan pin difokuskan pada satu sisi GPIO yang aman (menghindari *strapping pin* seperti GPIO 12 dan *input-only pin* seperti GPIO 34/35):
 
@@ -67,7 +67,7 @@ Pemilihan pin difokuskan pada satu sisi GPIO yang aman (menghindari *strapping p
 | **Sensor IMU** | `SCL` | `GPIO 14` | Jalur clock serial I2C (`Wire.begin(13, 14)`) |
 | **Sensor IMU** | `VCC` / `GND` | `3V3` / `GND` | Catu daya logika 3,3V dan *common ground* |
 
-### 4.4 Dokumentasi Perakitan & Pengujian Awal Hardware
+### 4.5 Dokumentasi Perakitan & Pengujian Awal Hardware
 Berikut adalah dokumentasi selama pembuatan 
 - proses penyolderan kabel pada motor DC gearbox kuning serta rangkaian pengujian awal subsistem penggerak (ESP32, Driver L298N, dan Baterai 3S):
 
@@ -116,10 +116,7 @@ Sebelum integrasi IMU dan sasis selesai, dilakukan pengujian subsistem aktuator 
 * **Hasil Uji Gerak WebApp:** Perintah *Maju, Mundur, Belok Kiri, Belok Kanan,* dan *Stop* dari antarmuka web (`192.168.4.1`) merespons secara *real-time* tanpa jeda (*non-blocking*).
 * **Karakterisasi Deadzone Motor:** Ditemukan fenomena histeresis mekanis; saat roda sudah berputar, motor masih dapat bergerak lambat hingga PWM `16` (disertai suara denging frekuensi PWM), namun dari kondisi diam total motor membutuhkan PWM minimal **`50`** untuk melawan gesekan statis awal *gearbox*.
 
-### 6.2 Grafik Serial Plotter (Sudut Raw vs. Filtered) *(Lengkapi Setelah IMU Terpasang)*
-> *[Sisipkan screenshot grafik Serial Plotter dari folder `assets/` di sini, misalnya: `![Grafik Serial Plotter](assets/serial_plotter.png)`]*
-
-### 6.3 Tabel Pengujian Performa di Lintasan *(Lengkapi Setelah Uji Lintasan)*
+### 6.2 Tabel Pengujian Performa di Lintasan *(Lengkapi Setelah Uji Lintasan)*
 
 | Percobaan Ke- | Target / Segmen Lintasan | Jarak Tempuh (m) | Waktu Tempuh (s) | Status (Berhasil / Jatuh) | Keterangan |
 | :---: | :--- | :---: | :---: | :---: | :--- |
