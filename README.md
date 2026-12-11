@@ -41,33 +41,16 @@ Berikut adalah daftar komponen aktual yang digunakan dalam perancangan prototipe
 ## 4. Arsitektur Sistem & Wiring Diagram
 
 ### 4.1 Diagram Blok Sistem
-```text
-+-------------------+       +-----------------------+       +--------------------+
-|  WebApp Remote    | ----> |    Mikrokontroler     | ----> |  Motor Driver      |
-|  (Wi-Fi ESP32 AP) |       |    ESP32 DevKit V1    |       |  L298N (PWM)       |
-+-------------------+       +-----------------------+       +--------------------+
-                                  ^           |                       |
-                                  |           |                       v
-                       +----------+           |             +--------------------+
-                       |                      |             |  2x Motor DC       |
-            +---------------------+           |             |  Gearbox Kuning    |
-            |  Complementary      |           |             +--------------------+
-            |  Filter (Sudut)     |           |                       |
-            +---------------------+           |                       v
-                       ^                      |             +--------------------+
-                       |                      |             |  Gerak Fisik       |
-            +---------------------+           |             |  Robot (Pitch)     |
-            |  Sensor IMU         | <---------+             +--------------------+
-            |  (MPU6050/MPU6500)  |     (I2C: SDA/SCL)
-            +---------------------+
-```
+![diagram blok](assets/diagramblok.png)
 
 ### 4.2 Skema Power Management (Pemisah Daya Logika & Motor)
 Untuk mencegah gangguan *noise* elektromagnetik dan penurunan tegangan sesaat (*voltage sag*) yang dapat menyebabkan ESP32 mengalami *brownout* (restart tiba-tiba) saat motor berbalik arah secara cepat, jalur daya dipisahkan sebagai berikut:
 * **Jalur Daya Motor (11,1V–12,6V):** Output langsung dari baterai 3S melewati saklar utama menuju terminal `12V` dan `GND` pada modul driver L298N. Tegangan ke motor kuning dibatasi melalui perangkat lunak (*PWM Clamping* maksimal `165/255`) agar setara dengan tegangan kerja aman motor (~6V).
 * **Jalur Daya Logika (5V & 3,3V):** Output baterai 3S diturunkan menggunakan modul **Step Down Converter 12V ke 5V** untuk menyuplai pin `VIN` (5V) pada ESP32 DevKit V1. Sensor IMU disuplai dari pin `3V3` ESP32. Seluruh jalur `GND` (Baterai, Step Down, L298N, ESP32, dan IMU) terhubung dalam satu titik referensi (*common ground*).
 
-### 4.3 Tabel Pinout Lengkap (ESP32 DevKit V1)
+
+### 4.3 Diagram Interkoneksi 
+![diagraminterkoneksi](assets/diagraminterkoneksi.png)
 Pemilihan pin difokuskan pada satu sisi GPIO yang aman (menghindari *strapping pin* seperti GPIO 12 dan *input-only pin* seperti GPIO 34/35):
 
 | Komponen | Pin Modul | Pin ESP32 DevKit V1 | Keterangan Fungsi |
@@ -82,12 +65,15 @@ Pemilihan pin difokuskan pada satu sisi GPIO yang aman (menghindari *strapping p
 | **Sensor IMU** | `VCC` / `GND` | `3V3` / `GND` | Catu daya logika 3,3V dan *common ground* |
 
 ### 4.4 Dokumentasi Perakitan & Pengujian Awal Hardware
-Berikut adalah dokumentasi proses penyolderan kabel pada motor DC gearbox kuning serta rangkaian pengujian awal subsistem penggerak (ESP32, Driver L298N, dan Baterai 3S):
+Berikut adalah dokumentasi selama pembuatan 
+- proses penyolderan kabel pada motor DC gearbox kuning serta rangkaian pengujian awal subsistem penggerak (ESP32, Driver L298N, dan Baterai 3S):
 
 | Penyolderan Motor DC Gearbox | Rangkaian Pengetesan Motor DC & WebApp |
 | :---: | :---: |
 | ![Solder Motor DC](assets/solder.jpeg) | ![Rangkaian Pengetesan Motor DC](assets/rangkaian.jpeg) |
 
+- 3d chassis
+![chassis robot](assets/Cs.png)
 ---
 
 ## 5. Implementasi Metode (Inti Teknis)
