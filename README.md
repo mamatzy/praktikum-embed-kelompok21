@@ -1,8 +1,8 @@
-# Self-Balancing Robot — Kelompok [Nomor Kelompok]
+# Self-Balancing Robot — Kelompok 21
 
 ## 1. Identitas Kelompok
 * **Judul Proyek:** Perancangan dan Implementasi *Self-Balancing Robot* Berbasis ESP32 dengan Kendali PID dan *WebApp Remote Control*
-* **Nomor Kelompok:** Kelompok [Isi Nomor Kelompok]
+* **Nomor Kelompok:** Kelompok 21
 * **Anggota Kelompok:**
   1. Aisyah Nuurii W.               — `5024241008`
   2. Rahmat Maulana Ansori          — `5024241011`
@@ -32,9 +32,9 @@ Berikut adalah daftar komponen aktual yang digunakan dalam perancangan prototipe
 | 3 | Motor DC Gearbox | TT Motor Gearbox Kuning (Rasio 1:48, 3V–6V) + Roda | 2 | Milik Mas Rakan | 0 |
 | 4 | Sensor IMU | MPU6050 / MPU6500 (6-DOF Accelerometer & Gyroscope, I2C) | 1 | Shoppee | 35k |
 | 5 | Sumber Daya Utama | 3× Baterai Li-Ion 18650 (3,7V seri $\rightarrow$ 11,1V–12,6V) + Holder 3S | 1 set | Milik Mas Rakan | 0 |
-| 6 | Chassis / Rangka | Rangka 3D Print Custom (Maks. Lebar 20 cm × Tinggi 30 cm) | 1 | Fabrikasi Kelompok | tanya nuuri |
+| 6 | Chassis / Rangka | Rangka 3D Print Custom (Maks. Lebar 20 cm × Tinggi 30 cm) | 1 | - | 0 |
 | 7 | Kabel & Konektor | Kabel Jumper (F-F, M-F), Kabel Serabut Power, Saklar ON/OFF | 1 set | Milik Rahmat | 0 |
-| **Total Biaya Riil** | | | | | **Rp [Total Biaya]** |
+| **Total Biaya Riil** | | | | | **Rp 35.000** |
 
 ---
 
