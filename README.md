@@ -43,14 +43,17 @@ Berikut adalah daftar komponen aktual yang digunakan dalam perancangan prototipe
 ### 4.1 Diagram Blok Sistem
 ![diagram blok](assets/diagramblok.png)
 
+### 4.2 Diagram Interkoneksi
+![diagram blok](assets/diagraminterkoneksi.png)
+
 ### 4.2 Skema Power Management (Pemisah Daya Logika & Motor)
 Untuk mencegah gangguan *noise* elektromagnetik dan penurunan tegangan sesaat (*voltage sag*) yang dapat menyebabkan ESP32 mengalami *brownout* (restart tiba-tiba) saat motor berbalik arah secara cepat, jalur daya dipisahkan sebagai berikut:
 * **Jalur Daya Motor (11,1V–12,6V):** Output langsung dari baterai 3S melewati saklar utama menuju terminal `12V` dan `GND` pada modul driver L298N. Tegangan ke motor kuning dibatasi melalui perangkat lunak (*PWM Clamping* maksimal `165/255`) agar setara dengan tegangan kerja aman motor (~6V).
 * **Jalur Daya Logika (5V & 3,3V):** Output baterai 3S diturunkan menggunakan modul **Step Down Converter 12V ke 5V** untuk menyuplai pin `VIN` (5V) pada ESP32 DevKit V1. Sensor IMU disuplai dari pin `3V3` ESP32. Seluruh jalur `GND` (Baterai, Step Down, L298N, ESP32, dan IMU) terhubung dalam satu titik referensi (*common ground*).
 
 
-### 4.3 Diagram Interkoneksi 
-![diagraminterkoneksi](assets/diagraminterkoneksi.png)
+### 4.3 Rangkaian
+![diagraminterkoneksi](assets/rangkaian.jpg)
 Pemilihan pin difokuskan pada satu sisi GPIO yang aman (menghindari *strapping pin* seperti GPIO 12 dan *input-only pin* seperti GPIO 34/35):
 
 | Komponen | Pin Modul | Pin ESP32 DevKit V1 | Keterangan Fungsi |
